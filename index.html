@@ -42,10 +42,10 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 #cut{position:absolute;left:0;right:0;bottom:0;display:none;background:linear-gradient(to bottom,rgba(5,10,18,0),rgba(5,10,18,.82) 38%);padding:26px 14px 14px;z-index:3;min-height:110px;cursor:pointer}#cut b{font:11px 'Press Start 2P',monospace;color:var(--amber)}#cut p{margin:8px 0;min-height:52px}#cut i{color:#8fa6c2;font-size:17px}
 @media (max-width:600px){body{font-size:18px}#term{height:230px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-#pwi{display:block;width:100%;margin:8px 0;background:#06100c;color:var(--amber);border:2px solid var(--line);font:inherit;padding:6px 8px;outline:0}#pwi:focus{border-color:var(--amber)}#card input[type=checkbox]{accent-color:var(--amber)}h1{margin:2px 0 6px}#hud{padding:5px 10px;margin-bottom:6px;font-size:18px}#term{height:clamp(104px,17vh,170px);font-size:18px;position:relative}#help{font-size:16px;margin-top:4px}#term.min{height:auto}#term.min #out{display:none}#tmin{position:absolute;top:3px;right:5px;padding:3px 8px;font-size:10px;box-shadow:none;z-index:2}#term{border-top:3px solid var(--line)}h1{display:flex;justify-content:space-between;align-items:center}#fs{padding:4px 8px;font-size:10px;box-shadow:none}#fs,#pxo,#cg,#mp,#gd,#rs,#gl,#sp,#snd,#tmin{display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:18px;line-height:1;background:var(--panel);color:var(--amber);border:2px solid var(--line);box-shadow:3px 3px 0 #000;transition:transform .08s,box-shadow .08s,border-color .08s}
+#pwi{display:block;width:100%;margin:8px 0;background:#06100c;color:var(--amber);border:2px solid var(--line);font:inherit;padding:6px 8px;outline:0}#pwi:focus{border-color:var(--amber)}#card input[type=checkbox]{accent-color:var(--amber)}h1{margin:2px 0 6px}#hud{padding:5px 10px;margin-bottom:6px;font-size:18px}#term{height:clamp(104px,17vh,170px);font-size:18px;position:relative}#help{font-size:16px;margin-top:4px}#term.min{height:auto}#term.min #out{display:none}#tmin{position:absolute;top:3px;right:5px;padding:3px 8px;font-size:10px;box-shadow:none;z-index:2}#term{border-top:3px solid var(--line)}h1{display:flex;justify-content:space-between;align-items:center}#fs{padding:4px 8px;font-size:10px;box-shadow:none}#fs,#pxo,#cg,#mp,#gd,#rs,#gl,#sp,#snd,#hp,#tmin{display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:18px;line-height:1;background:var(--panel);color:var(--amber);border:2px solid var(--line);box-shadow:3px 3px 0 #000;transition:transform .08s,box-shadow .08s,border-color .08s}
 #tmin{width:26px;height:26px;font-size:13px;top:4px;right:6px}
-#fs:hover,#pxo:hover,#cg:hover,#mp:hover,#gd:hover,#rs:hover,#gl:hover,#sp:hover,#snd:hover,#tmin:hover{border-color:var(--amber);transform:translateY(-1px);box-shadow:0 0 10px rgba(255,179,71,.5),3px 3px 0 #000}
-#fs:active,#pxo:active,#cg:active,#mp:active,#gd:active,#rs:active,#gl:active,#sp:active,#snd:active,#tmin:active{transform:translate(2px,2px);box-shadow:none}
+#fs:hover,#pxo:hover,#cg:hover,#mp:hover,#gd:hover,#rs:hover,#gl:hover,#sp:hover,#snd:hover,#hp:hover,#tmin:hover{border-color:var(--amber);transform:translateY(-1px);box-shadow:0 0 10px rgba(255,179,71,.5),3px 3px 0 #000}
+#fs:active,#pxo:active,#cg:active,#mp:active,#gd:active,#rs:active,#gl:active,#sp:active,#snd:active,#hp:active,#tmin:active{transform:translate(2px,2px);box-shadow:none}
 #fs[aria-pressed=true],#gd[aria-pressed=true],#sp[aria-pressed=true],#snd[aria-pressed=true]{border-color:var(--amber);background:#2a1d08}
 #cbtn{min-width:76px;padding:8px 22px;font:22px/1 'VT323',monospace;text-align:center;transition:transform .08s,filter .08s}
 #cbtn:hover{filter:brightness(1.15);transform:translateY(-1px)}#cbtn:active{transform:translate(2px,2px);box-shadow:none}
@@ -78,19 +78,44 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 #wbar{background:#3a3a3a;display:flex;justify-content:space-between;align-items:center;padding:.15em .6em;color:#ddd}
 #wbar button{padding:0 .6em;font:inherit;background:#c0392b;color:#fff;box-shadow:none}
 #win #term{flex:1;height:auto;min-height:0;border:0;font-size:inherit}#tmin{display:none}
+
+/* ===== Mobile improvements ===== */
+html,body{overscroll-behavior:none;touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent}
+#cv{touch-action:none}
+#pad,#act,#cv,#cut,#tb,#qk,#joy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tb{flex-wrap:nowrap}
+#hp[aria-pressed=true]{border-color:var(--amber);background:#2a1d08}
+#help{display:none}#help.open{display:block}
+.tch{display:none}
+#pad.off{display:none!important}
+#pad button[aria-pressed=true]{opacity:1;background:var(--ice);outline:2px solid #fff}
+#joy{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border:2px solid rgba(255,179,71,.65);border-radius:50%;background:rgba(255,179,71,.08);pointer-events:none;display:none;z-index:1}
+#joy i{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(255,179,71,.55);border:2px solid var(--amber)}
+#qk{display:none;flex:none;gap:5px;padding:4px 6px;overflow-x:auto;white-space:nowrap;border-top:2px solid #1b3a2c;-webkit-overflow-scrolling:touch}
+#qk button{flex:none;padding:3px 10px;font:18px/1.1 'VT323',monospace;background:#1a2f4e;color:var(--snow);box-shadow:none;border:1px solid var(--line)}
+#qk button:active{background:var(--amber);color:#1a1000}
+#cskip{float:right;margin-left:8px;padding:6px 10px;font-size:10px;box-shadow:none;background:var(--panel);color:var(--amber);border:2px solid var(--line)}
+@media (pointer:coarse){#qk{display:flex}#act{width:64px;height:64px;right:12px;bottom:12px;font-size:26px}#pad{opacity:.85}}
+@media (pointer:coarse),(max-width:700px){
+#help{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;max-height:65vh;overflow:auto;background:var(--panel);color:var(--snow);border:3px solid var(--amber);box-shadow:6px 6px 0 #000;padding:12px;margin:0;font-size:19px}
+.tch{display:block;margin-top:10px;color:var(--ice)}
+#goal{display:none}
+}
+@media (max-width:480px){h1{font-size:11px}#tb{gap:5px}#fs,#pxo,#cg,#mp,#gd,#rs,#gl,#sp,#snd,#hp{width:32px;height:32px;font-size:16px}}
 </style>
 </head>
 <body>
 <div id="game">
-<h1><span>~$NOWDEN</span><span id="tb"><button id="pxo" aria-label="Explorateur de protocoles (P)" title="Explorateur de protocoles (P)">📡</button><button id="mp" aria-label="Niveaux" title="Niveaux">🗺</button><button id="gd" aria-label="Mode guidé" title="Mode guidé" aria-pressed="true">🧭</button><button id="rs" aria-label="Nouvelle partie" title="Nouvelle partie">🗑</button><button id="gl" aria-label="Glossaire" title="Glossaire">📖</button><button id="cg" aria-label="Réglages" title="Réglages">⚙</button><button id="snd" aria-label="Son (M)" title="Son (M)" aria-pressed="true">🔊</button><button id="fs" aria-label="Plein écran (touche F)" title="Plein écran (F)" aria-pressed="false">⛶</button></span></h1>
+<h1><span>~$NOWDEN</span><span id="tb"><button id="hp" aria-label="Aide et instructions (H)" title="Aide (H)" aria-pressed="false">❓</button><button id="pxo" aria-label="Explorateur de protocoles (P)" title="Explorateur de protocoles (P)">📡</button><button id="mp" aria-label="Niveaux" title="Niveaux">🗺</button><button id="gd" aria-label="Mode guidé" title="Mode guidé" aria-pressed="true">🧭</button><button id="rs" aria-label="Nouvelle partie" title="Nouvelle partie">🗑</button><button id="gl" aria-label="Glossaire" title="Glossaire">📖</button><button id="cg" aria-label="Réglages" title="Réglages">⚙</button><button id="snd" aria-label="Son (M)" title="Son (M)" aria-pressed="true">🔊</button><button id="fs" aria-label="Plein écran (touche F)" title="Plein écran (F)" aria-pressed="false">⛶</button></span></h1>
 <div id="hud"><div><b id="actname"></b><ul id="obj"></ul><div id="goal">Objectif de Snowden : révéler PRISM au monde, en toute sécurité.</div></div><div id="timer"></div></div>
 <div id="stage">
 <canvas id="cv" width="480" height="272" aria-label="Zone de jeu"></canvas>
-<div id="desk"><div id="dtop"><span>Activités &nbsp;·&nbsp; <small>Échap : fermer la fenêtre · E : quitter l’ordinateur</small></span><span id="dclk"></span><span>📶 🔊 ⏻</span></div><div id="ddock"><button id="dti" title="Terminal">⌨️</button><button disabled title="Fichiers">📁</button><button disabled title="Navigateur">🌐</button><button id="dq" title="Quitter l’ordinateur (E)">⏻</button></div><div id="win"><div id="wbar"><span id="wt">Terminal</span><button id="wx" title="Fermer la fenêtre">✕</button></div><div id="term"><button id="tmin" aria-label="Réduire ou agrandir le terminal" title="Réduire / agrandir le terminal">▾</button><div id="out"></div><div id="row"><span id="ps"></span><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" disabled aria-label="Terminal"></div></div></div></div>
-<div id="px"></div><div id="pad" aria-hidden="true"><button data-k="arrowup">▲</button><button data-k="arrowleft">◀</button><button data-k="arrowdown">▼</button><button data-k="arrowright">▶</button><button data-k="shift">🥷</button></div><button id="act" aria-label="Action (E)">E</button><div id="cut"><b id="cts"></b><p id="ctx"></p><i>␣ / clic ▶ &nbsp;·&nbsp; Échap ⏭</i></div>
+<div id="desk"><div id="dtop"><span>Activités &nbsp;·&nbsp; <small>Échap : fermer la fenêtre · E : quitter l’ordinateur</small></span><span id="dclk"></span><span>📶 🔊 ⏻</span></div><div id="ddock"><button id="dti" title="Terminal">⌨️</button><button disabled title="Fichiers">📁</button><button disabled title="Navigateur">🌐</button><button id="dq" title="Quitter l’ordinateur (E)">⏻</button></div><div id="win"><div id="wbar"><span id="wt">Terminal</span><button id="wx" title="Fermer la fenêtre">✕</button></div><div id="term"><button id="tmin" aria-label="Réduire ou agrandir le terminal" title="Réduire / agrandir le terminal">▾</button><div id="out"></div><div id="row"><span id="ps"></span><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" disabled aria-label="Terminal"></div><div id="qk" aria-label="Commandes rapides"></div></div></div></div>
+<div id="px"></div><div id="pad" aria-hidden="true"><button data-k="arrowup">▲</button><button data-k="arrowleft">◀</button><button data-k="arrowdown">▼</button><button data-k="arrowright">▶</button><button data-k="shift">🥷</button></div><button id="act" aria-label="Action (E)">E</button><div id="cut"><b id="cts"></b><p id="ctx"></p><button id="cskip" aria-label="Passer la scène">⏭ Passer</button><i>␣ / clic ▶ &nbsp;·&nbsp; Échap ⏭</i></div>
 <div id="ov"><div id="card"><h2 id="ct"></h2><div id="cb"></div><button id="cbtn"></button></div></div>
 </div>
-<div id="help">Déplacement : flèches ou ZQSD / WASD (Maj : se faufiler, plus discret). Ramasse les objets : 💾 ☕ 🪪 🎲. E : ouvrir l’ordinateur (bureau Linux) ; Échap ferme le terminal, puis E quitte l’ordinateur. Trophées cachés : 3 bonnes réponses d’affilée. Tape help dans le terminal.</div>
+<div id="help">Déplacement : flèches ou ZQSD / WASD (Maj : se faufiler, plus discret). Ramasse les objets : 💾 ☕ 🪪 🎲. E : ouvrir l’ordinateur (bureau Linux) ; Échap ferme le terminal, puis E quitte l’ordinateur. Trophées cachés : 3 bonnes réponses d’affilée. Tape help dans le terminal.<div class="tch">📱 Sur téléphone : glisse un doigt sur le jeu pour te déplacer (ou utilise la croix ▲◀▼▶, masquable dans ⚙ Réglages). 🥷 : appuie pour activer ou couper le mode discret. Bouton E : ouvrir ou quitter l’ordinateur. Dans le terminal, les boutons rapides (ls, cd .., Tab…) t’évitent de tout taper. Touche ce cadre pour le fermer.</div></div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -613,7 +638,7 @@ const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)
 function tone(f,d,ty,v,t0,f2){const a=ac();if(!a||mute)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=ty||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,v,fq){const a=ac();if(!a||mute)return;const b=a.createBuffer(1,Math.floor(a.sampleRate*d),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=fq||1200;g.gain.setValueAtTime(v||.04,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
 const SF={step:()=>noise(.05,.05,500),tick:()=>tone(1800+Math.random()*400,.025,'square',.02),ui:()=>tone(660,.05,'square',.04),pick:()=>[880,1175,1568].forEach((f,i)=>tone(f,.09,'square',.05,i*.07)),alarm:()=>tone(900,.12,'sawtooth',.035,0,700),caught:()=>{tone(200,.4,'sawtooth',.08,0,60);noise(.3,.06,800)},door:()=>{noise(.35,.06,2500);tone(300,.3,'triangle',.05,0,700)},ok:()=>tone(1200,.05,'square',.03),err:()=>tone(150,.18,'sawtooth',.06),good:()=>[784,988,1319].forEach((f,i)=>tone(f,.14,'triangle',.07,i*.09)),bad:()=>{ER++;tone(180,.22,'square',.05)},level:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.07,i*.1))};
-const sfx=n=>{try{SF[n]&&SF[n]()}catch(e){}};
+const VB={caught:[180,60,180],pick:25,level:[40,40,90],bad:70,door:35};const sfx=n=>{try{SF[n]&&SF[n]();if(!mute&&VB[n]&&navigator.vibrate)navigator.vibrate(VB[n])}catch(e){}};
 function hum(st){const a=ac();if(!a)return;if(!hm){const g=a.createGain();g.gain.value=mute?0:.018;g.connect(a.destination);hm={g,o:[55,55.7].map(f=>{const o=a.createOscillator(),lp=a.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=180;o.connect(lp);lp.connect(g);o.start();return o})}}const f=st===1?70:st===2?48:55;hm.o[0].frequency.value=f;hm.o[1].frequency.value=f*1.012}
 function say(){}
 const hush=()=>{window.speechSynthesis&&speechSynthesis.cancel()};
@@ -625,7 +650,7 @@ const typing=()=>document.activeElement===inp||(document.activeElement&&document
 addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!typing())$('#snd').click()});
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{ac()},{passive:true}));
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))sfx('ui')});
-document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k,up=()=>keys[k]=false;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up))});
+document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k,up=()=>keys[k]=false;if(k==='shift'){b.setAttribute('aria-pressed','false');b.addEventListener('pointerdown',e=>{e.preventDefault();keys.shift=!keys.shift;b.setAttribute('aria-pressed',keys.shift)});return}b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up))});
 $('#act').addEventListener('pointerdown',e=>{e.preventDefault();dispatchEvent(new KeyboardEvent('keydown',{key:'e'}))});
 $('#gl').onclick=()=>{$('#gl').blur();if(mode!=='play'||$('#ov').style.display==='flex')return;const m0=mode;mode='card';$('#ct').textContent='Glossaire';$('#cb').innerHTML=GL.length?GL.map(g=>`<p><b class="ok">${g[0]}</b> : ${g[1]}</p>`).join(''):'<p>Termine un niveau pour débloquer des fiches.</p>';const b=$('#cbtn');b.style.display='';b.textContent='Fermer';b.onclick=()=>{$('#ov').style.display='none';mode=m0};$('#ov').style.display='flex'};
 const SK='nowden-save-v2';
@@ -704,11 +729,47 @@ $('#pxo').onclick=()=>{$('#pxo').blur();pxOpenP()};
 $('#cg').onclick=()=>{$('#cg').blur();if(mode!=='play'||$('#ov').style.display==='flex')return;const m0=mode;mode='card';$('#ct').textContent='Réglages';$('#cb').innerHTML='';$('#card').onkeydown=e=>e.stopPropagation();
  const close=()=>{$('#ov').style.display='none';mode=m0},add=(t,f)=>{const b=document.createElement('button');b.className='qb';b.textContent=t;b.onclick=()=>f(b);$('#cb').append(b)};
  add('🧭 Mode guidé : '+(GUIDE?'activé':'désactivé'),b=>{GUIDE=!GUIDE;$('#gd').setAttribute('aria-pressed',GUIDE);save(act);b.textContent='🧭 Mode guidé : '+(GUIDE?'activé':'désactivé')});
+ if(matchMedia('(pointer:coarse)').matches)add('🕹 Croix directionnelle : '+(padOff?'masquée':'affichée'),b=>{padOff=!padOff;try{localStorage.setItem('nowden-pad',padOff?'0':'1')}catch(e){}applyPad();b.textContent='🕹 Croix directionnelle : '+(padOff?'masquée':'affichée')});
  add('🗺 Rejouer un niveau',()=>{close();$('#mp').onclick()});
  add('🗑 Nouvelle partie',b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='🗑 Confirmer : tout effacer ?';return}close();try{localStorage.removeItem(SK)}catch(e){}MAXL=0;PXD=new Set;IT=new Set;STR=AL=HN=ER=0;ETH=-1;GL=[];startAct(0)});
  const b=$('#cbtn');b.style.display='';b.textContent='Fermer';b.onclick=close;$('#ov').style.display='flex'};
 addEventListener('keydown',e=>{const open=$('#px').style.display==='block';if(e.key==='Escape'&&open)pxClose();else if((e.key==='p'||e.key==='P')&&!typing())open?pxClose():pxOpenP()});
 addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);fit();
+
+/* ===== Mobile improvements ===== */
+let padOff=false;try{padOff=localStorage.getItem('nowden-pad')==='0'}catch(e){}
+const applyPad=()=>$('#pad').classList.toggle('off',padOff);applyPad();
+if(!document.documentElement.requestFullscreen)$('#fs').style.display='none';
+{const h=$('#help'),b=$('#hp'),mob=matchMedia('(pointer:coarse),(max-width:700px)');
+ const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-pressed',o);if(!mob.matches)fit()};
+ b.onclick=()=>{set(!h.classList.contains('open'));b.blur()};
+ h.addEventListener('click',()=>{if(mob.matches)set(false)});
+ addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!typing()&&!termOn)b.click();else if(e.key==='Escape'&&h.classList.contains('open')&&mob.matches)set(false)});
+ if(!mob.matches)set(true)}
+$('#cskip').onclick=e=>{e.stopPropagation();if(cut)endCut()};
+{const c=$('#cv'),st=$('#stage'),jy=document.createElement('div');jy.id='joy';jy.innerHTML='<i></i>';st.append(jy);
+ const kn=jy.firstChild,R=34,D=10;let id=null,ox=0,oy=0;
+ const setK=(dx,dy)=>{keys.arrowleft=dx<-D;keys.arrowright=dx>D;keys.arrowup=dy<-D;keys.arrowdown=dy>D};
+ const place=()=>{const b=st.getBoundingClientRect();jy.style.left=(ox-b.left)+'px';jy.style.top=(oy-b.top)+'px'};
+ const off=()=>{id=null;jy.style.display='none';setK(0,0)};
+ c.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||id!==null)return;id=e.pointerId;ox=e.clientX;oy=e.clientY;place();kn.style.transform='';jy.style.display='block';try{c.setPointerCapture(id)}catch(_){}});
+ c.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let dx=e.clientX-ox,dy=e.clientY-oy;const m=Math.hypot(dx,dy);
+  if(m>R){ox+=dx*(m-R)/m;oy+=dy*(m-R)/m;dx=e.clientX-ox;dy=e.clientY-oy;place()}
+  kn.style.transform='translate('+dx+'px,'+dy+'px)';setK(dx,dy)});
+ ['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,e=>{if(e.pointerId===id)off()}));
+ c.addEventListener('contextmenu',e=>e.preventDefault())}
+document.querySelectorAll('#pad,#act,#qk').forEach(el=>el.addEventListener('contextmenu',e=>e.preventDefault()));
+{const q=$('#qk'),L=[['ls',0],['pwd',0],['cd ..',0],['cat',1],['grep',1],['-l',1],['|',1],['hint',0],['Tab',2],['↑',3],['⏎',4]];
+ L.forEach(([t,k])=>{const b=document.createElement('button');b.textContent=t;b.addEventListener('mousedown',e=>e.preventDefault());
+  b.onclick=()=>{if(inp.disabled)return;
+   if(k===0)inp.value=t;
+   else if(k===1){const v=inp.value;inp.value=(v&&!/\s$/.test(v)?v+' ':v)+t+' '}
+   else if(k===2)tabc();
+   else if(k===3){if(hpos>0)inp.value=hist[--hpos]||''}
+   else inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+   inp.focus({preventScroll:true})};
+  q.append(b)})}
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;const sb=$('#pad [data-k=shift]');if(sb)sb.setAttribute('aria-pressed','false')});
 const sv=load();if(sv&&sv.i>0){MAXL=sv.mx||sv.i;STR=sv.STR||0;AL=sv.AL||0;HN=sv.HN||0;ER=sv.ER||0;ETH=sv.ETH??-1;GL=sv.GL||[];IT=new Set(sv.IT||[]);GUIDE=sv.G!==false;PXD=new Set(sv.PX||[]);(sv.K||[]).forEach(k=>KN.add(k));TK=new Set(sv.TK||[]);$('#gd').setAttribute('aria-pressed',GUIDE);startAct(sv.i,'Partie reprise. Le bouton 🗺 permet de rejouer un niveau, 🗑 de recommencer.')}else startAct(0);requestAnimationFrame(loop);
 </script>
 </body>
